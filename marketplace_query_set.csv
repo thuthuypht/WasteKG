@@ -1,0 +1,41 @@
+query_id,query_text,intent_type,must_concepts,should_concepts,exclude_concepts,relevance_rule_id,notes
+Q01,plastic,material,Plastic,,,R1,Any listing whose gold material is Plastic or contains items mapped to Plastic.
+Q02,metal,material,Metal,,,R1,
+Q03,glass,material,Glass,,,R1,
+Q04,paper,material,Paper,,,R1,
+Q05,cardboard,material,Cardboard,,,R1,
+Q06,textile,material,Textile,,,R1,
+Q07,organic waste,material,Organic,,,R1,
+Q08,miscellaneous trash,material,Miscellaneous Trash,,,R1,
+Q09,plastic bottle,item,Plastic bottle,Plastic,,R2,Prefer item-level matches; material-only is partial match.
+Q10,glass bottle,item,Glass bottle,Glass,,R2,
+Q11,aluminum can,item,Aluminum can,Metal,,R2,
+Q12,recyclable,treatment,Recycle,,,R3,Listings whose gold concept (material/item) has recommendedTreatment=Recycle.
+Q13,compostable,treatment,Compost,,,R3,
+Q14,landfill only,treatment,Landfill,,,R3,
+Q15,special handling,treatment,Special handling,,,R3,
+Q16,recyclable plastic,material+treatment,Plastic;Recycle,,,R4,Conjunction: Plastic AND recommendedTreatment Recycle.
+Q17,recyclable metal,material+treatment,Metal;Recycle,,,R4,
+Q18,recyclable glass,material+treatment,Glass;Recycle,,,R4,
+Q19,compost organic,material+treatment,Organic;Compost,,,R4,
+Q20,bottles,item_group,,Plastic bottle;Glass bottle,,R5,Disjunction over multiple bottle items.
+Q21,cans,item_group,,Aluminum can,,R5,
+Q22,bottles and cans,item_group,,Plastic bottle;Glass bottle;Aluminum can,,R5,
+Q23,plastic bottles and cans,item_group,,Plastic bottle;Aluminum can,,R5,Prefer plastic bottle + metal can co-occurrence.
+Q24,metal cans,material+item,Metal,Aluminum can,,R6,Require Metal; give higher grade if Aluminum can detected.
+Q25,glass containers,material+item,Glass,Glass bottle,,R6,
+Q26,paper packaging,material,Paper,,,R1,
+Q27,cardboard boxes,material,Cardboard,,,R1,
+Q28,non-recyclable,treatment_negative,,,Recycle,R7,Relevant if NOT recommendedTreatment=Recycle (Landfill/Special handling/Compost).
+Q29,not plastic,material_negative,,,Plastic,R8,Relevant if gold material is not Plastic.
+Q30,not metal,material_negative,,,Metal,R8,
+Q31,recyclable bottles,item+treatment,Recycle,Plastic bottle;Glass bottle,,R9,Bottle items with Recycle treatment.
+Q32,recyclable cans,item+treatment,Recycle,Aluminum can,,R9,
+Q33,recyclable paper and cardboard,material+treatment,Recycle,Paper;Cardboard,,R10,Either Paper or Cardboard; both treated as recyclable.
+Q34,sell plastic,market_intent,Plastic,,,R1,Treat as material query for offline retrieval.
+Q35,buy metal recyclables,market_intent,Metal,,,R1,
+Q36,exchange glass bottles,market_intent,,Glass bottle,,R2,
+Q37,items made of plastic,material,Plastic,,,R1,Should retrieve plastic materials and plastic-mapped items.
+Q38,items made of metal,material,Metal,,,R1,
+Q39,items made of glass,material,Glass,,,R1,
+Q40,organic compost,material+treatment,Organic;Compost,,,R4,

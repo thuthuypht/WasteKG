@@ -1,0 +1,6 @@
+rdflib
+pandas
+numpy
+scikit-learn
+requests
+tqdm
